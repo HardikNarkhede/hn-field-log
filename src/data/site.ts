@@ -6,7 +6,7 @@ export const site = {
   version: 'FIELD LOG',
 
   hero: {
-    eyebrow: 'Machine Learning Researcher @ MEDCVR Lab at UofT',
+    eyebrow: 'ML Researcher @ MEDCVR Lab (UofT)',
     first: 'Hardik',
     last: 'Narkhede',
     lede: 'Machine learning for robots: surgical manipulation on the dVRK, driving policies for testing autonomous vehicles and more!',
