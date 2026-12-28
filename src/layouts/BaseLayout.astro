@@ -1,0 +1,99 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+import { url } from '../lib/url';
+import SocialIcon from '../components/SocialIcon.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = site.description } = Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : site.title;
+
+const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '');
+const isCurrent = (href: string) => !href.startsWith('#') && path.startsWith('/' + href.replace(/\/$/, ''));
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:image" content={new URL(url('og.png'), Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@100..125,400..700&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    />
+    <!-- Set the saved theme and colours before first paint to avoid a flash. -->
+    <script is:inline>
+      try {
+        if (localStorage.getItem('fl-theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');
+        document.documentElement.style.cssText = localStorage.getItem('fl-css') || '';
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <canvas id="terrain" aria-hidden="true"></canvas>
+
+    <div class="page">
+      <header>
+        <div class="wrap">
+          <a class="brand" href={url()} aria-label={`${site.name}, home`}>
+            <img class="avatar" src={url('media/me.jpg')} alt="" width="56" height="56" />
+            <span class="brand-name">{site.name.toUpperCase()}<small>{site.version}</small></span>
+          </a>
+          <div class="head-right">
+            <nav aria-label="Primary" class="glass" style="border-radius:999px">
+              <ul>
+                {site.nav.map((item) => (
+                  <li>
+                    <a href={url(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <button type="button" class="theme-btn glass" id="themeBtn" aria-label="Switch to light mode">
+              <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"></path></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main id="main">
+        <slot />
+      </main>
+
+      <footer id="contact">
+        <canvas id="footCv" aria-hidden="true"></canvas>
+        <div class="wrap">
+          <div class="foot-main">
+            <h2>{site.footer.heading}</h2>
+            <p>{site.footer.text}</p>
+            <span class="foot-place">{site.footer.place}</span>
+            <div class="socials">
+              {site.socials.map((s) => (
+                <a href={s.href} aria-label={s.label}><SocialIcon icon={s.icon} /></a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script is:inline src={url('scripts/field-log.js')}></script>
+  </body>
+</html>

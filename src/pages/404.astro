@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../lib/url';
+---
+<BaseLayout title="Not found">
+  <section class="block page-head">
+    <div class="wrap">
+      <div class="eyebrow mono"><span class="diamond"></span>Error 404</div>
+      <h1 class="page-title">Off the map</h1>
+      <p class="lede">This page doesn’t exist. <a class="c-1" href={url()}>Head back to the start.</a></p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import FilterBar from '../components/FilterBar.astro';
+import { projects } from '../data/projects';
+import { getPosts } from '../lib/posts';
+
+const published = new Set((await getPosts()).map((post) => post.id));
+---
+<BaseLayout title="All Projects" description="Things I've built and am building.">
+  <section class="block page-head">
+    <div class="wrap">
+      <SectionHead code="PRJ" title="All Projects" level={1} />
+      <FilterBar items={projects} />
+      <div class="grid three">{projects.map((p) => <ProjectCard project={p} writeup={!!p.post && published.has(p.post)} />)}</div>
+    </div>
+  </section>
+</BaseLayout>

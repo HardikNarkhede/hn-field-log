@@ -1,0 +1,13 @@
+---
+import type { CardItem } from '../data/home';
+import Media from './Media.astro';
+interface Props { item: CardItem }
+const { item } = Astro.props;
+---
+<div class="pcard glass">
+  {item.media && <Media {...item.media} />}
+  {item.label && <div class="top"><span class={item.tone ? `k c-${item.tone}` : 'k'}>{item.label}</span></div>}
+  <h3>{item.link ? <a href={item.link}>{item.title}</a> : item.title}</h3>
+  <p>{item.text}</p>
+  {item.tags && item.tags.length > 0 && <div class="chips">{item.tags.map((t) => <span>{t}</span>)}</div>}
+</div>

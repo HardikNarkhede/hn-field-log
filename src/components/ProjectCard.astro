@@ -1,0 +1,18 @@
+---
+import type { Project } from '../data/projects';
+import Media from './Media.astro';
+import { url } from '../lib/url';
+interface Props { project: Project; writeup?: boolean }
+const { project: p, writeup } = Astro.props;
+---
+<div class="pcard glass" data-topics={p.topics.join('|')}>
+  {p.media && <Media {...p.media} />}
+  <div class="top">
+    <span class={p.tone ? `k c-${p.tone}` : 'k'} style={p.tone ? undefined : 'color:var(--ink2)'}>{p.category}</span>
+    {p.inProgress && <span class="status">IN PROGRESS</span>}
+  </div>
+  <h3>{p.link ? <a href={p.link}>{p.title}</a> : p.title}</h3>
+  <p>{p.description}</p>
+  <div class="chips">{p.tags.map((t) => <span>{t}</span>)}</div>
+  {writeup && <a class="more" href={url(`blog/${p.post}/`)}>READ THE WRITE-UP →</a>}
+</div>

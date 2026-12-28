@@ -1,0 +1,22 @@
+---
+interface Props { items: { topics?: string[] }[] }
+const topics = [...new Set(Astro.props.items.flatMap((i) => i.topics ?? []))];
+---
+{topics.length > 1 && (
+  <div class="filters" role="group" aria-label="Filter by topic">
+    {['All', ...topics].map((t, i) => <button type="button" class="glass" data-filter={i ? t : ''} aria-pressed={i ? 'false' : 'true'}>{t}</button>)}
+  </div>
+)}
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filters button');
+  buttons.forEach((button) =>
+    button.addEventListener('click', () => {
+      const topic = button.dataset.filter;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      document.querySelectorAll<HTMLElement>('[data-topics]').forEach((card) => {
+        card.hidden = !!topic && !card.dataset.topics!.split('|').includes(topic);
+      });
+    }),
+  );
+</script>

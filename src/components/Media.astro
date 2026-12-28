@@ -1,0 +1,21 @@
+---
+import { url } from '../lib/url';
+export interface Props { src: string; alt: string; fit?: 'cover' | 'contain' }
+const { src, alt, fit = 'cover' } = Astro.props;
+const video = /\.(mp4|webm)$/.test(src);
+---
+<div class="media">
+  {video
+    ? <video src={url(src)} aria-label={alt} style={`object-fit:${fit}`} autoplay loop muted playsinline></video>
+    : <img src={url(src)} alt={alt} style={`object-fit:${fit}`} loading="lazy" />}
+</div>
+
+<script>
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLVideoElement>('.media video').forEach((v) => {
+      v.autoplay = false;
+      v.pause();
+      v.controls = true;
+    });
+  }
+</script>

@@ -1,0 +1,57 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPosts, formatDate, readingTime, type Post } from '../../lib/posts';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+
+interface Props { post: Post; newer?: Post; older?: Post }
+const { post, newer, older } = Astro.props;
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const tones = [1, 2, 3];
+---
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <section class="post-head">
+    <div class="wrap">
+      <a class="back" href={url('blog/')}>← FIELD NOTES</a>
+      {post.data.tags.length > 0 && (
+        <div class="tags">{post.data.tags.map((t, i) => <span class={`tag t-${tones[i % 3]}`}>{t}</span>)}</div>
+      )}
+      <h1 class="post-title">{post.data.title}</h1>
+      <p class="lede">{post.data.description}</p>
+      <div class="meta mono">
+        <span>{formatDate(post.data.date)}</span>
+        <span>{readingTime(post.body)}</span>
+        {post.data.draft && <span class="draft">DRAFT, HIDDEN FROM THE LIVE SITE</span>}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap post-body">
+      {toc.length > 1 && (
+        <nav class="toc glass" aria-label="On this page">
+          <span class="mono">On this page</span>
+          {toc.map((h) => <a class={h.depth === 3 ? 'sub' : undefined} href={`#${h.slug}`}>{h.text}</a>)}
+        </nav>
+      )}
+      <article class="prose glass-strong">
+        <Content />
+        {(newer || older) && (
+          <div class="post-nav">
+            {older && <a class="glass" href={url(`blog/${older.id}/`)}><span class="mono">← Older</span><span>{older.data.title}</span></a>}
+            {newer && <a class="glass next" href={url(`blog/${newer.id}/`)}><span class="mono">Newer →</span><span>{newer.data.title}</span></a>}
+          </div>
+        )}
+      </article>
+    </div>
+  </section>
+</BaseLayout>

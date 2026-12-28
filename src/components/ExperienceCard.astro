@@ -1,0 +1,18 @@
+---
+import type { Job } from '../data/experience';
+import Media from './Media.astro';
+interface Props { job: Job }
+const { job } = Astro.props;
+const tab = { 1: 'var(--t3)', 2: 'var(--t1)', 3: 'var(--t2)' }[job.tone];
+---
+<div class="card glass-strong">
+  <span class="tab" style={`background:${tab}`}></span>
+  {job.media && <Media {...job.media} />}
+  <span class="mono">{job.dates}</span>
+  <div>
+    <h3>{job.role}</h3>
+    <div class={`org c-${job.tone}`}>{job.org}</div>
+  </div>
+  <p>{job.description}</p>
+  <div class="chips">{job.tags.map((t) => <span>{t}</span>)}</div>
+</div>

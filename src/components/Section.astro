@@ -1,0 +1,20 @@
+---
+import SectionHead from './SectionHead.astro';
+import { url } from '../lib/url';
+
+interface Props {
+  code: string;
+  title: string;
+  anchor?: string;
+  more?: { label: string; href: string };
+}
+const { code, title, more, anchor } = Astro.props;
+const id = `${code.toLowerCase()}-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+---
+<section class="block" id={anchor} aria-labelledby={id}>
+  <div class="wrap">
+    <SectionHead code={code} title={title} id={id} />
+    <slot />
+    {more && <a class="more-btn glass" href={url(more.href)}>{more.label}</a>}
+  </div>
+</section>

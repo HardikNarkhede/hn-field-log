@@ -1,0 +1,10 @@
+---
+interface Props { code: string; title: string; id?: string; level?: 1 | 2 }
+const { code, title, id, level = 2 } = Astro.props;
+const Tag = level === 1 ? 'h1' : 'h2';
+---
+<div class="sec-head">
+  <span class="sec-code">{code}</span>
+  <Tag class="sec" id={id}>{title}</Tag>
+  <span class="rule"></span>
+</div>

@@ -1,0 +1,16 @@
+---
+import { formatDate, readingTime, type Post } from '../lib/posts';
+import { url } from '../lib/url';
+interface Props { post: Post }
+const { post } = Astro.props;
+---
+<a class="post-card glass-strong" href={url(`blog/${post.id}/`)} data-topics={post.data.topics.join('|')}>
+  <div class="meta mono">
+    <span>{formatDate(post.data.date)}</span>
+    <span>{readingTime(post.body)}</span>
+    {post.data.draft && <span class="draft">DRAFT</span>}
+  </div>
+  <h3>{post.data.title}</h3>
+  <p>{post.data.description}</p>
+  {post.data.tags.length > 0 && <div class="chips">{post.data.tags.map((t) => <span>{t}</span>)}</div>}
+</a>
