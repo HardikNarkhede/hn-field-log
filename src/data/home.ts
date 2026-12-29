@@ -20,7 +20,7 @@ export type HomeSection = {
 
 export const homeSections: HomeSection[] = [
   { type: 'featured', code: 'TOP', title: 'Featured projects', more: { label: 'All projects', href: 'projects/' } },
-  { type: 'experience', code: 'OPS', title: 'Operations', anchor: 'experience' },
+  { type: 'experience', code: 'EXP', title: 'Experience', anchor: 'experience' },
   // { type: 'posts', code: 'LOG', title: 'Latest entries', limit: 3, more: { label: 'All entries', href: 'blog/' } },
 
 ];
