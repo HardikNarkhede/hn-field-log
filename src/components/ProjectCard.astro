@@ -9,7 +9,7 @@ const { project: p, writeup } = Astro.props;
 <div class="pcard glass" data-topics={p.topics.join('|')}>
   {p.media && <Media {...p.media} />}
   <div class="top">
-    <span class={p.tone ? `k c-${p.tone}` : 'k'} style={p.tone ? undefined : 'color:var(--ink2)'}>{p.category}</span>
+    <span class={p.tone ? `k c-${p.tone}` : 'k'} style={p.tone ? undefined : 'color:var(--ink2)'}>{p.topics.join(' · ').toUpperCase()}</span>
     {p.inProgress && <span class="status">IN PROGRESS</span>}
   </div>
   <h3>{p.title}</h3>
